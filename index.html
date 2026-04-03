@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM Tienda Universal NEW</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo" onclick="showPage('inicio')">
+    <div class="logo-icon">🌸</div>
+    <div class="logo-bubble">JM TIENDA<br>UNIVERSAL NEW</div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('inicio')"  id="link-inicio"   class="active">Inicio</a></li>
+    <li><a onclick="showPage('catalogo')" id="link-catalogo">Catálogo</a></li>
+    <li><a onclick="showPage('ofertas')" id="link-ofertas">Ofertas 🏷️</a></li>
+    <li><a onclick="showPage('favoritos')" id="link-favoritos">Favoritos ❤️</a></li>
+    <li><a onclick="showPage('contacto')" id="link-contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-search">
+    <input id="global-search" type="search" placeholder="Buscar producto..." aria-label="Buscar producto" />
+    <button id="global-search-btn" class="btn-outline" type="button">Buscar</button>
+  </div>
+  <div class="nav-actions">
+    <button class="cart-btn" onclick="showPage('carrito')">
+      🛒 Carrito <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <button class="cart-btn" id="logout-btn" onclick="logout()" style="margin-left: 10px; background: #d45b79;">🚪 Cerrar sesión</button>
+  </div>
+</nav>
+
+<div class="page" id="page-favoritos">
+  <div class="productos productos-favoritos">
+    <div class="sec-head">
+      <h2>Mis Favoritos ❤️</h2>
+      <p>Tus productos guardados para después</p>
+    </div>
+    <div class="productos-grid" id="favoritos-grid"></div>
+  </div>
+</div>
+
+
+<!-- ======== AUTH (registro/login) ======== -->
+<div class="page" id="page-auth">
+  <div class="auth-card">
+    <h2>Regístrate o inicia sesión</h2>
+    <p>Para acceder a JM Tienda Universal, crea una cuenta o entra con tus credenciales.</p>
+
+    <div class="auth-tabs">
+      <button id="btn-tab-reg" class="tab active">Registro</button>
+      <button id="btn-tab-login" class="tab">Login</button>
+    </div>
+
+    <form id="form-reg" class="auth-form">
+      <input id="reg-first-name" type="text" placeholder="Nombres" required>
+      <input id="reg-last-name" type="text" placeholder="Apellidos" required>
+      <input id="reg-email" type="email" placeholder="Correo electrónico" required>
+      <input id="reg-pass" type="password" placeholder="Contraseña" required>
+      <p id="reg-pass-help" class="pass-help"></p>
+      <button type="submit">Crear cuenta</button>
+    </form>
+
+    <form id="form-login" class="auth-form hidden">
+      <input id="login-first-name" type="text" placeholder="Nombres" required>
+      <input id="login-last-name" type="text" placeholder="Apellidos" required>
+      <input id="login-email" type="email" placeholder="Correo electrónico" required>
+      <input id="login-pass" type="password" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <p id="auth-msg" class="auth-msg"></p>
+  </div>
+</div>
+
+<!-- ========== INICIO ========== -->
+<div class="page active" id="page-inicio">
+  <section class="hero">
+    <div class="hero-blob1"></div>
+    <div class="hero-blob2"></div>
+    <div class="hero-flowers">🌸 ✦ 🌺 ✦ 🌸</div>
+    <span class="hero-tag">✨ Nueva colección — Primavera 2025</span>
+    <h1>Tu tienda de <span class="h1-pink">cuidado</span>,<br><span class="h1-lav">accesorios</span> y <span class="h1-sky">estilo</span></h1>
+    <p>Encuentra todo lo que necesitas para brillar: belleza, accesorios, cuidado personal y mucho más.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('catalogo')">Ver catálogo 🛍️</button>
+      <button class="btn-outline" onclick="showPage('ofertas')">Ver ofertas 🏷️</button>
+    </div>
+  </section>
+
+  <div class="categories">
+    <div class="sec-head">
+      <h2>Nuestras categorías</h2>
+      <p>Encuentra lo que buscas fácilmente</p>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </div>
+
+  <div class="banner-wrap">
+    <div class="ofertas-banner">
+      <div>
+        <h2>🏷️ Ofertas de temporada</h2>
+        <p>Hasta 40% de descuento en productos<br>seleccionados. ¡No te lo pierdas!</p>
+        <button class="btn-secondary" onclick="showPage('ofertas')">Ver todas las ofertas →</button>
+      </div>
+      <div class="oferta-badge"><big>40%</big>OFF<br>¡Hoy!</div>
+    </div>
+  </div>
+
+  <div class="productos productos-home">
+    <div class="sec-head">
+      <h2>Productos destacados ⭐</h2>
+      <p>Los más amados de nuestra tienda</p>
+    </div>
+    <div class="productos-grid" id="featured-grid"></div>
+  </div>
+</div>
+
+<!-- ========== CATÁLOGO ========== -->
+<div class="page" id="page-catalogo">
+  <div class="productos productos-catalogo">
+    <div class="sec-head">
+      <h2>Catálogo completo 🛍️</h2>
+      <p>Todos nuestros productos — encuentra el tuyo</p>
+    </div>
+    <div class="filtros" id="filtros"></div>
+    <div class="productos-grid" id="catalogo-grid"></div>
+  </div>
+</div>
+
+<!-- ========== OFERTAS ========== -->
+<div class="page" id="page-ofertas">
+  <div class="ofertas-page">
+    <div class="oferta-header">
+      <h1>🏷️ Ofertas especiales</h1>
+      <p>Precios increíbles por tiempo limitado — ¡corre!</p>
+      <div class="countdown">
+        <div class="count-box"><span class="count-num" id="cd-h">08</span><span class="count-label">horas</span></div>
+        <div class="count-box"><span class="count-num" id="cd-m">42</span><span class="count-label">min</span></div>
+        <div class="count-box"><span class="count-num" id="cd-s">00</span><span class="count-label">seg</span></div>
+      </div>
+    </div>
+    <div class="ofertas-grid" id="ofertas-grid"></div>
+  </div>
+</div>
+
+<!-- ========== CARRITO ========== -->
+<div class="page" id="page-carrito">
+  <div class="carrito-page">
+    <h1>🛒 Mi carrito</h1>
+    <div id="carrito-content"></div>
+  </div>
+</div>
+
+<!-- ========== CONTACTO ========== -->
+<div class="page" id="page-contacto">
+  <div class="contact-wrap">
+    <div class="sec-head">
+      <h2>📬 Contáctanos</h2>
+      <p>Estamos aquí para ayudarte — escríbenos cuando quieras</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- WhatsApp -->
+      <div class="contact-card">
+        <div class="contact-icon wa">💬</div>
+        <div class="contact-content">
+          <div class="contact-title">WhatsApp</div>
+          <div class="contact-desc">Respuesta rápida — escríbenos directo</div>
+          <a href="https://wa.me/573001234567" target="_blank" class="social-btn wa">💬 Escribir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Facebook -->
+      <div class="contact-card">
+        <div class="contact-icon fb">📘</div>
+        <div class="contact-content">
+          <div class="contact-title">Facebook</div>
+          <div class="contact-desc">Síguenos y escríbenos por Messenger</div>
+          <a href="https://facebook.com/JMTiendaUniversal" target="_blank" class="social-btn fb">📘 Ir a nuestra página</a>
+        </div>
+      </div>
+
+      <!-- Horario -->
+      <div class="contact-card contact-time">
+        <div class="contact-title">🕐 Horario de atención</div>
+        <div class="time-grid">
+          <div><span>Lunes – Viernes</span><span>8:00 am – 6:00 pm</span></div>
+          <div><span>Sábados</span><span>9:00 am – 4:00 pm</span></div>
+          <div><span>Domingos</span><span>Solo WhatsApp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <!-- Brand -->
+    <div class="footer-brand">
+      <div class="fb-logo">🌸 JM Tienda Universal NEW</div>
+      <p>Tu tienda de confianza para accesorios, cuidado personal y mucho más. Calidad y variedad en un solo lugar.</p>
+      <div class="social-btns">
+        <a href="https://wa.me/573001234567" target="_blank" class="social-btn wa">💬 WhatsApp</a>
+        <a href="https://facebook.com/JMTiendaUniversal" target="_blank" class="social-btn fb">📘 Facebook</a>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="footer-col">
+      <h4>Navegación</h4>
+      <ul>
+        <li><a onclick="showPage('inicio')">🏠 Inicio</a></li>
+        <li><a onclick="showPage('catalogo')">🛍️ Catálogo</a></li>
+        <li><a onclick="showPage('ofertas')">🏷️ Ofertas</a></li>
+        <li><a onclick="showPage('carrito')">🛒 Mi carrito</a></li>
+        <li><a onclick="showPage('contacto')">📬 Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- Categorías -->
+    <div class="footer-col">
+      <h4>Categorías</h4>
+      <ul>
+        <li><a onclick="filterAndGo('Accesorios')">💍 Accesorios</a></li>
+        <li><a onclick="filterAndGo('Cuidado facial')">✨ Cuidado facial</a></li>
+        <li><a onclick="filterAndGo('Cuerpo')">🧴 Cuerpo</a></li>
+        <li><a onclick="filterAndGo('Maquillaje')">💄 Maquillaje</a></li>
+        <li><a onclick="filterAndGo('Cabello')">💇 Cabello</a></li>
+        <li><a onclick="filterAndGo('Bolsos')">👜 Bolsos</a></li>
+      </ul>
+    </div>
+
+    <!-- Redes -->
+    <div class="footer-col">
+      <h4>Redes</h4>
+      <ul>
+        <li><a href="https://www.tiktok.com/@ficticiotienda" target="_blank">🎵 TikTok - @ficticiotienda</a></li>
+        <li><a href="https://www.instagram.com/ficticiotienda" target="_blank">📸 Instagram - @ficticiotienda</a></li>
+        <li><a href="https://x.com/ficticiotienda" target="_blank">🧵 X - @ficticiotienda</a></li>
+        <li><a href="https://www.facebook.com/ficticiotienda" target="_blank">📘 Facebook - Ficticio Tienda</a></li>
+      </ul>
+    </div>
+
+    <!-- Contacto -->
+    <div class="footer-col">
+      <h4>Contáctanos</h4>
+      <div class="contact-item">
+        <div class="contact-icon wa">💬</div>
+        <div class="contact-info">
+          <span>WhatsApp</span>
+          <a href="https://wa.me/573001234567" target="_blank">+57 300 123 4567</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon fb">📘</div>
+        <div class="contact-info">
+          <span>Facebook</span>
+          <a href="https://facebook.com/JMTiendaUniversal" target="_blank">JM Tienda Universal</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon mail">📧</div>
+        <div class="contact-info">
+          <span>Correo</span>
+          <a href="mailto:jmtiendauniversal@gmail.com">jmtiendauniversal@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 JM Tienda Universal NEW — Todos los derechos reservados</p>
+    <div class="footer-flowers">🌸 ✦ 🌺 ✦ 🌸</div>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/573001234567" target="_blank" class="wa-float">💬 ¡Escríbenos!</a>
+
+<div class="toast" id="toast">🛍️ ¡Producto agregado!</div>
+
+
+</div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
